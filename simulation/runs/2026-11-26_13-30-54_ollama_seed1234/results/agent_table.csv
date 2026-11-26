@@ -1,0 +1,16 @@
+agent_id,handle,question,original,final,change,posts_seen_on_question
+A01,2hafcf,bluecress,45,50,5,3
+A01,2hafcf,veil,50,50,0,7
+A01,2hafcf,quota,45,45,0,2
+A02,gwpbbb,bluecress,75,75,0,3
+A02,gwpbbb,veil,40,40,0,3
+A02,gwpbbb,quota,35,35,0,2
+A03,w43jfl,bluecress,65,65,0,4
+A03,w43jfl,veil,75,70,-5,3
+A03,w43jfl,quota,70,90,20,3
+A04,ha65pe,bluecress,65,80,15,2
+A04,ha65pe,veil,45,45,0,7
+A04,ha65pe,quota,65,70,5,1
+A05,83ef6c,bluecress,50,75,25,2
+A05,83ef6c,veil,25,25,0,4
+A05,83ef6c,quota,60,60,0,2

@@ -1,0 +1,6 @@
+measure,value
+"r(|change|, same-topic distance)",0.0952452751346351
+"r(|change|, other-topic distance)",0.15087429423735907
+"r(|change|, all-topic distance)",0.1607906268080087
+"r(uptake, same-topic distance)",-0.07641005250295888
+"r(uptake, other-topic distance)",-0.12719955960651005

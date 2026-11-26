@@ -1,0 +1,10 @@
+evidence_id,question,direction,implied_position,n_views,mean_change,mean_abs_change
+BC04,bluecress,1,70,2,0.0,0.0
+BC06,bluecress,1,60,2,0.0,0.0
+BC08,bluecress,1,65,2,0.0,0.0
+BC10,bluecress,0,55,4,0.0,0.0
+BC13,bluecress,0,45,4,0.0,0.0
+BQ13,quota,0,45,4,0.0,0.0
+VE02,veil,-1,35,2,0.0,0.0
+VE12,veil,0,50,6,0.0,0.0
+VE16,veil,0,55,4,0.0,0.0

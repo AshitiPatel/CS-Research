@@ -1,0 +1,7 @@
+# Whitelist: ignore everything in this folder by default...
+/*
+# ...except these. Other files here (research plan, world doc, PDFs,
+# "Claude outputs/") can never be pushed by accident.
+!/.gitignore
+!/README.md
+!/simulation/

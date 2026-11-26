@@ -1,0 +1,13 @@
+evidence_id,question,direction,implied_position,n_views,mean_change,mean_abs_change
+BC15,bluecress,1,75,2,20.0,20.0
+BQ06,quota,1,60,2,7.5,7.5
+BQ04,quota,1,65,6,1.6666666666666667,1.6666666666666667
+BC08,bluecress,1,65,4,1.25,1.25
+VE08,veil,0,45,4,-1.25,1.25
+BC01,bluecress,1,65,2,0.0,0.0
+BC09,bluecress,0,45,4,0.0,0.0
+BC14,bluecress,0,50,2,0.0,0.0
+BQ01,quota,1,70,2,0.0,0.0
+VE03,veil,0,50,8,0.0,0.0
+VE07,veil,-1,40,2,0.0,0.0
+VE10,veil,-1,25,10,0.0,0.0

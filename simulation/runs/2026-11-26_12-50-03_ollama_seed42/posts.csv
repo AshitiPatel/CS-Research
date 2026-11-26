@@ -1,0 +1,4 @@
+round,post_id,poster_id,poster_handle,evidence_id,question,direction,implied_position,poster_bluecress,poster_veil,poster_quota,text
+1,P001,A02,g8f1cb,VE16,veil,0,55,45,55,55,"Navigators say the route can be adjusted day by day once inside the Veil, giving some room to avoid dense patches, but only if the sensors spot them in time."
+1,P002,A01,hbrpoi,BC06,bluecress,1,60,60,50,60,"In a mess-hall survey, most people who tried Bluecress said they felt fine. A few said they felt 'heavy' after meals, which may just be the unfamiliar taste."
+1,P003,A10,ogyr3x,VE02,veil,-1,35,70,35,30,"One returned drone had pitting deep enough that a hull engineer says she 'would not want to see it on the outer ring', though she adds that this drone flew closer to the dense core than the planned route."

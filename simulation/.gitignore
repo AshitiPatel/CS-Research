@@ -1,0 +1,8 @@
+# secrets: never commit
+.env
+# local Python environment and LLM reply cache
+.venv/
+cache/
+__pycache__/
+.DS_Store
+# runs/ IS tracked on purpose (run data is part of the research record)

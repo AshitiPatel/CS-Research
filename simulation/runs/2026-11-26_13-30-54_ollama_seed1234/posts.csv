@@ -1,0 +1,25 @@
+round,post_id,poster_id,poster_handle,evidence_id,question,direction,implied_position,poster_bluecress,poster_veil,poster_quota,text
+1,P001,A05,83ef6c,VE10,veil,-1,25,50,25,60,Sensors on the last drone to return picked up a burst of larger particles near the Veil's edge that the navigators had not predicted.
+1,P002,A04,ha65pe,BC01,bluecress,1,65,65,45,65,"A cook on Deck 4 who has served Bluecress in the mess for a month says complaints of stomach upset were about the same as in any month on the old algae, though she admits people don't always tell her."
+1,P003,A01,2hafcf,VE03,veil,0,50,45,50,45,Navigators say dust density in the Veil shifts from week to week and their maps are a few months old. They cannot say whether the planned path is now thinner or thicker than when it was mapped.
+2,P004,A01,2hafcf,BC09,bluecress,0,45,45,50,45,"Several people who reported stomach trouble during the trial month lived on the decks that switched to Bluecress first. Those decks also switched to a new cleaning solution in their mess halls that month, so it is unclear which caused it."
+2,P005,A04,ha65pe,VE08,veil,0,45,65,45,65,"The drone records are incomplete: several drones never reported back, and it is unclear whether they were damaged or simply lost signal."
+2,P006,A02,gwpbbb,VE10,veil,-1,25,75,40,35,Sensors on the last drone to return picked up a burst of larger particles near the Veil's edge that the navigators had not predicted.
+3,P007,A04,ha65pe,VE03,veil,0,50,65,45,65,Navigators say dust density in the Veil shifts from week to week and their maps are a few months old. They cannot say whether the planned path is now thinner or thicker than when it was mapped.
+3,P008,A03,w43jfl,VE08,veil,0,45,65,70,70,"The drone records are incomplete: several drones never reported back, and it is unclear whether they were damaged or simply lost signal."
+3,P009,A05,83ef6c,BQ06,quota,1,60,50,25,60,"Several couples say they would accept a smaller cabin to have a second child, and argue that the choice should be theirs."
+4,P010,A03,w43jfl,BQ01,quota,1,70,65,70,80,"A mother on the second ring says she has watched the crew shrink in her own lifetime and wants her children to grow up with cousins, neighbours and friends, as she did."
+4,P011,A05,83ef6c,VE10,veil,-1,25,50,25,60,Sensors on the last drone to return picked up a burst of larger particles near the Veil's edge that the navigators had not predicted.
+4,P012,A01,2hafcf,VE10,veil,-1,25,45,50,45,Sensors on the last drone to return picked up a burst of larger particles near the Veil's edge that the navigators had not predicted.
+5,P013,A01,2hafcf,VE03,veil,0,50,45,50,45,Navigators say dust density in the Veil shifts from week to week and their maps are a few months old. They cannot say whether the planned path is now thinner or thicker than when it was mapped.
+5,P014,A02,gwpbbb,BC15,bluecress,1,75,75,40,35,The Medics' Hall checked everyone who worked the six Bluecress test tanks over two seasons and found no illness they could link to the algae.
+5,P015,A03,w43jfl,BC08,bluecress,1,65,65,70,80,"Gardeners think Bluecress came in ahead of the old algae on the test racks this season, but the racks were tended more carefully than a full deck would be, so they are not sure."
+6,P016,A03,w43jfl,BC08,bluecress,1,65,65,70,80,"Gardeners think Bluecress came in ahead of the old algae on the test racks this season, but the racks were tended more carefully than a full deck would be, so they are not sure."
+6,P017,A01,2hafcf,VE10,veil,-1,25,50,50,45,Sensors on the last drone to return picked up a burst of larger particles near the Veil's edge that the navigators had not predicted.
+6,P018,A04,ha65pe,BQ04,quota,1,65,80,45,70,"A teacher says the quota taught children to see themselves as numbers on a list, and that a crew bound for a new world should not be raised that way."
+7,P019,A01,2hafcf,BQ04,quota,1,65,50,50,45,"A teacher says the quota taught children to see themselves as numbers on a list, and that a crew bound for a new world should not be raised that way."
+7,P020,A04,ha65pe,VE03,veil,0,50,80,45,70,Navigators say dust density in the Veil shifts from week to week and their maps are a few months old. They cannot say whether the planned path is now thinner or thicker than when it was mapped.
+7,P021,A05,83ef6c,BC09,bluecress,0,45,75,25,60,"Several people who reported stomach trouble during the trial month lived on the decks that switched to Bluecress first. Those decks also switched to a new cleaning solution in their mess halls that month, so it is unclear which caused it."
+8,P022,A04,ha65pe,BQ04,quota,1,65,80,45,70,"A teacher says the quota taught children to see themselves as numbers on a list, and that a crew bound for a new world should not be raised that way."
+8,P023,A05,83ef6c,BC14,bluecress,0,50,75,25,60,"Two medics who reviewed the trial disagree: one thinks the small rise in illness is real, the other thinks it came from a single bad batch."
+8,P024,A02,gwpbbb,VE07,veil,-1,40,75,40,35,"Some engineers worry that even moderate wear from the Veil could keep spreading for years afterwards, because scored plating erodes faster than smooth plating."

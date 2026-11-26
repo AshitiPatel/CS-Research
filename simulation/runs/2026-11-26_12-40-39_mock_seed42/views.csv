@@ -1,0 +1,31 @@
+round,post_id,view_order,poster_id,poster_handle,reader_id,reader_handle,evidence_id,question,direction,implied_position,already_had,reader_bluecress_before,reader_veil_before,reader_quota_before,reader_bluecress_after,reader_veil_after,reader_quota_after,poster_bluecress,poster_veil,poster_quota,parse_ok,n_attempts,llm_call_ids,reason
+1,P001,1,A02,g8f1cb,A08,hyf9sx,VE16,veil,0,55,0,55,65,65,55,60,65,45,55,55,1,1,C00001,mock: nudged toward 55 on veil
+1,P001,2,A02,g8f1cb,A04,m80o2r,VE16,veil,0,55,0,50,45,35,50,47,36,45,55,55,1,1,C00002,mock: nudged toward 55 on veil
+1,P002,3,A01,hbrpoi,A07,wwqc38,BC06,bluecress,1,60,0,35,40,65,40,39,66,60,50,60,1,1,C00003,mock: nudged toward 60 on bluecress
+1,P002,4,A01,hbrpoi,A03,fno6b9,BC06,bluecress,1,60,0,25,75,50,34,75,50,60,50,60,1,1,C00004,mock: nudged toward 60 on bluecress
+1,P003,5,A10,ogyr3x,A06,nvgfyg,VE02,veil,-1,35,0,65,55,35,64,50,34,70,35,30,1,1,C00005,mock: nudged toward 35 on veil
+1,P003,6,A10,ogyr3x,A09,mecosf,VE02,veil,-1,35,0,30,30,45,30,32,45,70,35,30,1,1,C00006,mock: nudged toward 35 on veil
+2,P006,1,A02,g8f1cb,A04,m80o2r,BC13,bluecress,0,45,0,50,47,36,48,48,36,45,55,55,1,1,C00007,mock: nudged toward 45 on bluecress
+2,P006,2,A02,g8f1cb,A06,nvgfyg,BC13,bluecress,0,45,0,64,50,34,61,50,35,45,55,55,1,1,C00008,mock: nudged toward 45 on bluecress
+2,P005,3,A01,hbrpoi,A03,fno6b9,VE12,veil,0,50,0,34,75,50,35,64,51,60,50,60,1,1,C00009,mock: nudged toward 50 on veil
+2,P005,4,A01,hbrpoi,A05,ak1vrj,VE12,veil,0,50,0,75,60,70,74,58,70,60,50,60,1,1,C00010,mock: nudged toward 50 on veil
+2,P004,5,A09,mecosf,A10,ogyr3x,BQ13,quota,0,45,0,70,35,30,69,35,36,30,32,45,1,1,C00011,mock: nudged toward 45 on quota
+2,P004,6,A09,mecosf,A08,hyf9sx,BQ13,quota,0,45,0,55,60,65,55,61,56,30,32,45,1,1,C00012,mock: nudged toward 45 on quota
+3,P008,1,A03,fno6b9,A07,wwqc38,VE12,veil,0,50,0,40,39,66,39,41,67,35,64,51,1,1,C00013,mock: nudged toward 50 on veil
+3,P008,2,A03,fno6b9,A04,m80o2r,VE12,veil,0,50,0,48,48,36,47,50,35,35,64,51,1,1,C00014,mock: nudged toward 50 on veil
+3,P007,3,A09,mecosf,A10,ogyr3x,BQ13,quota,0,45,1,69,35,36,69,35,38,30,32,45,1,1,C00015,mock: nudged toward 45 on quota
+3,P007,4,A09,mecosf,A08,hyf9sx,BQ13,quota,0,45,1,55,61,56,55,62,55,30,32,45,1,1,C00016,mock: nudged toward 45 on quota
+3,P009,5,A02,g8f1cb,A05,ak1vrj,VE16,veil,0,55,0,74,58,70,73,55,70,45,55,55,1,1,C00017,mock: nudged toward 55 on veil
+3,P009,6,A02,g8f1cb,A01,hbrpoi,VE16,veil,0,55,0,60,50,60,60,54,60,45,55,55,1,1,C00018,mock: nudged toward 55 on veil
+4,P012,1,A08,hyf9sx,A09,mecosf,BC10,bluecress,0,55,0,30,32,45,34,31,46,55,62,55,1,1,C00019,mock: nudged toward 55 on bluecress
+4,P012,2,A08,hyf9sx,A05,ak1vrj,BC10,bluecress,0,55,0,73,55,70,65,55,71,55,62,55,1,1,C00020,mock: nudged toward 55 on bluecress
+4,P011,3,A06,nvgfyg,A04,m80o2r,BC08,bluecress,1,65,0,47,50,35,53,49,36,61,50,35,1,1,C00021,mock: nudged toward 65 on bluecress
+4,P011,4,A06,nvgfyg,A02,g8f1cb,BC08,bluecress,1,65,0,45,55,55,48,56,56,61,50,35,1,1,C00022,mock: nudged toward 65 on bluecress
+4,P010,5,A10,ogyr3x,A01,hbrpoi,BC04,bluecress,1,70,0,60,54,60,65,54,61,69,35,38,1,2,C00023 C00024,mock: nudged toward 70 on bluecress
+4,P010,6,A10,ogyr3x,A03,fno6b9,BC04,bluecress,1,70,0,35,64,51,42,65,52,69,35,38,1,1,C00025,mock: nudged toward 70 on bluecress
+5,P014,1,A09,mecosf,A04,m80o2r,BC10,bluecress,0,55,0,53,49,36,52,49,36,34,31,46,1,1,C00026,mock: nudged toward 55 on bluecress
+5,P014,2,A09,mecosf,A05,ak1vrj,BC10,bluecress,0,55,1,65,55,71,63,54,71,34,31,46,1,1,C00027,mock: nudged toward 55 on bluecress
+5,P015,3,A03,fno6b9,A10,ogyr3x,VE12,veil,0,50,0,69,35,38,68,40,38,42,65,52,1,1,C00028,mock: nudged toward 50 on veil
+5,P015,4,A03,fno6b9,A07,wwqc38,VE12,veil,0,50,1,39,41,67,39,43,66,42,65,52,1,1,C00029,mock: nudged toward 50 on veil
+5,P013,5,A02,g8f1cb,A08,hyf9sx,BC13,bluecress,0,45,0,55,62,55,49,61,55,48,56,56,1,1,C00030,mock: nudged toward 45 on bluecress
+5,P013,6,A02,g8f1cb,A06,nvgfyg,BC13,bluecress,0,45,1,61,50,35,59,49,34,48,56,56,1,1,C00031,mock: nudged toward 45 on bluecress

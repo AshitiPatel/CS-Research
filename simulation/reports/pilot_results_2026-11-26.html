@@ -1,0 +1,325 @@
+<title>Long Patience Pilot Results</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column (~72ch) of report sections; wide tables scroll inside their own box. */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --fg: #17202c;
+  --muted: #5a6577;
+  --rule: #d9dfe8;
+  --accent: #2f55c9;
+  --accent-soft: #e6ecfb;
+  --for: #23867a;
+  --against: #c8553a;
+  --mixed: #8a7f2a;
+  --bluecress: #23867a;
+  --veil: #6a4fc7;
+  --quota: #c8553a;
+  --warn-bg: #fff6e0;
+  --warn-fg: #6e5200;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10151d; --surface: #171e29; --fg: #e4e9f1; --muted: #9aa5b6; --rule: #2a3442;
+    --accent: #8ea8ff; --accent-soft: #1d2740; --for: #4cc0b0; --against: #f08a6e; --mixed: #d1c160;
+    --bluecress: #4cc0b0; --veil: #a993ff; --quota: #f08a6e; --warn-bg: #2d2610; --warn-fg: #f0d68a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10151d; --surface: #171e29; --fg: #e4e9f1; --muted: #9aa5b6; --rule: #2a3442;
+  --accent: #8ea8ff; --accent-soft: #1d2740; --for: #4cc0b0; --against: #f08a6e; --mixed: #d1c160;
+  --bluecress: #4cc0b0; --veil: #a993ff; --quota: #f08a6e; --warn-bg: #2d2610; --warn-fg: #f0d68a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 46rem; margin: 0 auto; padding-block: 2.5rem 4rem; display: flex; flex-direction: column; gap: 2.75rem; }
+section { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 2.1rem; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.4rem; font-weight: 600; padding-top: 0.25rem; border-top: 1px solid var(--rule); padding-top: 1.4rem; }
+h3 { font-size: 1.08rem; font-weight: 600; }
+p, ul, ol { margin: 0; }
+ul, ol { padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.08rem; color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+code { background: var(--accent-soft); padding: 0.05em 0.35em; border-radius: 4px; }
+a { color: var(--accent); }
+.takeaways { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1.2rem 1.3rem; }
+.takeaways ol { gap: 0.6rem; }
+.takeaways strong { font-weight: 600; }
+.finding { display: flex; flex-direction: column; gap: 0.6rem; }
+.finding .claim { font-weight: 600; }
+.evidence { color: var(--muted); font-size: 0.95rem; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--font-mono); font-weight: 500; font-size: 0.74rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: none; }
+td.num { text-align: right; }
+.wrap td { white-space: normal; }
+.chip { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; padding: 0.05rem 0.45rem; border-radius: 999px; border: 1px solid currentColor; }
+.chip.old { color: var(--against); }
+.chip.new { color: var(--for); }
+.chip.mock { color: var(--muted); }
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.8rem; }
+.compare > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+.compare .big { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+.compare pre { margin: 0; font-family: var(--font-mono); font-size: 0.74rem; white-space: pre-wrap; word-break: break-word; color: var(--muted); }
+.note { background: var(--warn-bg); color: var(--warn-fg); border-radius: 8px; padding: 0.8rem 1rem; font-size: 0.93rem; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+figcaption { font-size: 0.85rem; color: var(--muted); }
+svg text { font-family: var(--font-mono); }
+.idea-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.idea-group h3 { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+.prio { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0.02rem 0.45rem; }
+footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 1rem; }
+</style>
+
+<main>
+  <header style="display:flex;flex-direction:column;gap:0.8rem">
+    <div class="eyebrow">CS4490 · System design pilot · The Long Patience</div>
+    <h1>Long Patience Pilot Results</h1>
+    <p class="lede">First runs of the round-based LLM agent simulation: what we built, what the agents did, what it means for the trust and factions questions, and what to test next.</p>
+    <div class="meta"><span>26 Nov 2026</span><span>Model: qwen3:4b (Ollama, local)</span><span>5 runs · 108 real-model reads</span></div>
+  </header>
+
+  <section class="takeaways" aria-label="Key takeaways">
+    <div class="eyebrow">Takeaways for the meeting</div>
+    <ol>
+      <li><strong>How we ask for the score decides whether agents update at all.</strong> With the numbers asked first, 0 of 30 reads changed a score. With the reason asked first, 10 of 30 did. Same posts, same readers, same seed.</li>
+      <li><strong>Agents are sticky, but when they move, they move the way the evidence points.</strong> 18 of 78 reads moved a score; 11 of the 12 moves on for/against items went in the item's direction.</li>
+      <li><strong>The model never changes a question the post isn't about.</strong> Zero spillover across all 78 reads. Any cross-topic correlation would have to come from who reads what, not from the LLM linking topics.</li>
+      <li><strong>Agents ignore who posted.</strong> Only 2 of 78 reasons mention the poster's @handle. With a handle alone, trust by belief distance (RQ1/RQ2) can't show up in the simulation.</li>
+      <li><strong>No faction signal yet.</strong> Cross-topic |r| stays inside what random scores give at this group size. The data is far too small to say more.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What the simulation does</h2>
+    <ul>
+      <li>Agents are identical, with no personas. Each has a score from 0 (against) to 100 (for) on three unrelated questions: <span style="color:var(--bluecress);font-weight:600">bluecress</span> (replant with Bluecress algae), <span style="color:var(--veil);font-weight:600">veil</span> (take the Veil Shortcut) and <span style="color:var(--quota);font-weight:600">quota</span> (relax the Birth Quota).</li>
+      <li>Every agent sees the same world text (Levels 1–3 of the world doc, minus the hard-number evidence examples and cross-topic resource links).</li>
+      <li>At the start, each agent gets one unused evidence item per question, and its starting score on that question is the item's <code>implied_position</code>.</li>
+      <li>Each round, random agents tweet one exact line from their knowledge bank. Each tweet goes to random readers, who see only <code>@handle</code> and the text. The LLM returns all three scores plus a reason, and the line joins the reader's knowledge bank.</li>
+      <li>Memory: each agent is one running conversation (setup, every post read, its own replies, its own posts).</li>
+      <li>Evidence bank: 16 bluecress, 16 veil, 12 quota items. Every question averages 50 and is balanced for / against / mixed. Items were checked for cross-topic links (shared resources, an "ageing ship" theme) and rewritten.</li>
+      <li>Everything is logged: every prompt, raw reply, score before/after, and the poster's scores. Each run gets its own folder plus a row in <code>runs/index.csv</code>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The runs</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Run</th><th>Prompt</th><th class="num">Agents</th><th class="num">Rounds</th><th class="num">Tweets × views</th><th class="num">Reads</th><th class="num">Reads that moved</th><th>Reader rule</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">12-40 mock</td><td><span class="chip mock">fake model</span></td><td class="num">10</td><td class="num">5</td><td class="num">3 × 2</td><td class="num">30</td><td class="num">pipeline test</td><td>1 read/round, posters don't read</td></tr>
+          <tr><td class="mono">12-50 seed 42</td><td><span class="chip old">numbers first</span></td><td class="num">10</td><td class="num">1</td><td class="num">3 × 2</td><td class="num">6</td><td class="num">0 (0%)</td><td>1 read/round, posters don't read</td></tr>
+          <tr><td class="mono">12-51 seed 42</td><td><span class="chip old">numbers first</span></td><td class="num">10</td><td class="num">5</td><td class="num">3 × 2</td><td class="num">30</td><td class="num">0 (0%)</td><td>1 read/round, posters don't read</td></tr>
+          <tr><td class="mono">13-11 seed 42</td><td><span class="chip new">reason first</span></td><td class="num">10</td><td class="num">5</td><td class="num">3 × 2</td><td class="num">30</td><td class="num">10 (33%)</td><td>1 read/round, posters don't read</td></tr>
+          <tr><td class="mono">13-30 seed 1234</td><td><span class="chip new">reason first</span></td><td class="num">5</td><td class="num">8</td><td class="num">3 × 2</td><td class="num">48</td><td class="num">8 (17%)</td><td>random, anyone except poster</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="evidence">The findings below use the two reason-first runs (78 reads) unless stated otherwise. All real runs used qwen3:4b at temperature 0.7.</p>
+  </section>
+
+  <section>
+    <h2>Findings</h2>
+
+    <div class="finding">
+      <h3>1. The prompt format decides whether agents update at all</h3>
+      <p class="claim">With the old format, the model wrote its three numbers first and its reason last. It copied the old scores every time, then wrote a reason that disagreed with them.</p>
+      <div class="compare">
+        <div>
+          <span class="eyebrow">Numbers first</span>
+          <span class="big">0 / 30</span>
+          <span class="evidence">reads changed a score</span>
+          <pre>veil 55 → 55
+"Hull engineer's warning about drone pitting shows Veil Shortcut risk is higher than initially thought."</pre>
+        </div>
+        <div>
+          <span class="eyebrow">Reason first</span>
+          <span class="big">10 / 30</span>
+          <span class="evidence">reads changed a score</span>
+          <pre>veil 55 → 45
+"The drone pitting shows immediate hull risk, making the Veil Shortcut's danger more concrete."</pre>
+        </div>
+      </div>
+      <p class="evidence">Both runs share the same seed, so the same agents read the same posts in the same order. The prompt format is the only difference. A side test on one prompt found that removing the "your current scores are…" line did nothing, while turning on Qwen3's "thinking" mode gave larger moves but was about 10× slower and sometimes failed. This matches the "self-inconsistency" problem in Piao et al. (2026): the stated number and the expressed opinion disagree. Any LLM opinion study should report its elicitation format.</p>
+    </div>
+
+    <div class="finding">
+      <h3>2. Agents are sticky, but move in the right direction</h3>
+      <p class="claim">18 of 78 reads (23%) changed the score on the post's question. Moves are coarse (5, 10, sometimes 25 points). On for/against items, 11 of 12 moves went in the item's direction.</p>
+      <figure>
+        <svg viewBox="0 0 560 170" width="100%" role="img" aria-label="Share of reads that moved the score, by evidence direction: for 42 percent of 24, mixed 15 percent of 40, against 14 percent of 14">
+          <g font-size="12" fill="var(--muted)">
+            <line x1="120" y1="18" x2="120" y2="140" stroke="var(--rule)"/>
+            <line x1="295" y1="18" x2="295" y2="140" stroke="var(--rule)" stroke-dasharray="3 3"/>
+            <line x1="470" y1="18" x2="470" y2="140" stroke="var(--rule)" stroke-dasharray="3 3"/>
+            <text x="120" y="158" text-anchor="middle">0%</text>
+            <text x="295" y="158" text-anchor="middle">25%</text>
+            <text x="470" y="158" text-anchor="middle">50%</text>
+          </g>
+          <g font-size="12.5">
+            <text x="110" y="42" text-anchor="end" fill="var(--fg)">for (+1)</text>
+            <rect x="120" y="28" width="291.7" height="22" rx="3" fill="var(--for)"/>
+            <text x="418" y="44" fill="var(--fg)">42% · 10 of 24</text>
+            <text x="110" y="82" text-anchor="end" fill="var(--fg)">mixed (0)</text>
+            <rect x="120" y="68" width="105" height="22" rx="3" fill="var(--mixed)"/>
+            <text x="232" y="84" fill="var(--fg)">15% · 6 of 40</text>
+            <text x="110" y="122" text-anchor="end" fill="var(--fg)">against (−1)</text>
+            <rect x="120" y="108" width="100" height="22" rx="3" fill="var(--against)"/>
+            <text x="227" y="124" fill="var(--fg)">14% · 2 of 14</text>
+          </g>
+        </svg>
+        <figcaption>Share of reads that changed the score on the post's question, by the evidence item's direction. Both reason-first runs combined (78 reads).</figcaption>
+      </figure>
+      <p class="evidence">"For" items moved agents about three times as often as "against" items. That could be a positivity or pro-action bias in the model, or just these particular items. With 14 "against" reads, it's a hint to check, not a result. Moves often don't land near the item's <code>implied_position</code> (7 of 18 moved away from it), which supports validating those scores before using them in the uptake measure.</p>
+    </div>
+
+    <div class="finding">
+      <h3>3. No spillover between questions</h3>
+      <p class="claim">The model was asked for all three scores on every read, but never changed a question the post wasn't about: average change on the other two questions was 0.00 across 78 reads.</p>
+      <p class="evidence">Good for the design: the questions behave as independent, as intended. It also means the LLM isn't linking topics by itself. If factions appear later, they'll have to come from the social process (who reads whom, and whether trust depends on distance), which is the mechanism the thesis is about.</p>
+    </div>
+
+    <div class="finding">
+      <h3>4. Agents ignore who posted</h3>
+      <p class="claim">Readers see the poster's @handle, but only 2 of 78 reasons mention it. Trust correlations are near zero: uptake vs reader–poster distance gave r = −0.08 and +0.10 on the same question, and r = −0.13 and −0.03 on the other questions.</p>
+      <p class="evidence">Expected: a handle with no history or stance attached tells the reader nothing about whether the poster agrees with them. Each agent also reads only a few posts per run, so it rarely meets the same poster twice. This setup can't test RQ1/RQ2. It needs either visible stance information or a controlled trust probe (see the next-steps section).</p>
+    </div>
+
+    <div class="finding">
+      <h3>5. No faction signal</h3>
+      <p class="claim">Mean |Pearson r| across question pairs rose a little in both runs, but stayed inside what random scores give.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Run</th><th class="num">|r| start</th><th class="num">|r| end</th><th class="num">Random-score baseline (mean / 95th pct)</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">13-11 · 10 agents</td><td class="num">0.15</td><td class="num">0.23</td><td class="num">0.27 / 0.47</td></tr>
+            <tr><td class="mono">13-30 · 5 agents</td><td class="num">0.24</td><td class="num">0.38</td><td class="num">0.42 / 0.71</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="evidence">With 5–10 agents, a correlation needs to be very large to stand out from chance. In the 5-agent run, one agent's 20-point quota move is enough to raise quota's spread from 13 to 19. Faction measures need more agents, more rounds and several seeds per setting.</p>
+    </div>
+
+    <div class="finding">
+      <h3>6. Small groups recirculate the same evidence</h3>
+      <p class="claim">In the 5-agent run, 18 of 48 reads (38%) were items the reader already had. Across both runs, re-reads moved a score only 1 time in 23.</p>
+      <p class="evidence">Agents mostly ignore evidence they've already seen, which is sensible. But in small groups, a big share of the reads are wasted. Bigger groups and the posting rule (whether an agent can repost, or posts what readers already have) both matter.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Practical notes</h2>
+    <ul>
+      <li>Speed: about 15 s per call at the start, rising to about 22 s as memory grows. Prompt length grew from about 1,500 to 4,000 tokens over 8 rounds (5 agents). The context window is set to 8,192 tokens, and the run warns if a prompt gets close.</li>
+      <li>Hardware: an 8 GB MacBook runs a 4B model comfortably. 8B+ models need Hugging Face credits or a lab GPU.</li>
+      <li>Group size is capped at 12 agents, because quota has 12 starting items.</li>
+      <li>Same seed = same schedule of posters, items and readers regardless of model, so models and prompts can be compared head to head.</li>
+    </ul>
+    <p class="note"><strong>Caveats.</strong> One small model, two real runs, 78 reads. <code>implied_position</code> scores are unvalidated drafts. Everything here is a pilot of the system design, not evidence about LLM trust.</p>
+  </section>
+
+  <section>
+    <h2>Questions for the professor</h2>
+    <ol>
+      <li><strong>Showing the poster's stance.</strong> Readers currently see only the handle ("don't want to attribute"). For RQ1/RQ2, should readers see the poster's scores, their recent posts, or nothing, with trust tested only in a separate controlled probe?</li>
+      <li><strong>How to define uptake.</strong> Right now it's change ÷ (item's implied_position − reader's score). An agent at 30 who reads an "against" item scored 35 and moves to 25 followed the evidence, but gets negative uptake. Should uptake be based on the item's direction, its implied score, or a likelihood-ratio "Bayesian" shift as in the plan?</li>
+      <li><strong>Elicitation format.</strong> Is reason-first acceptable as the standard? Should the format itself be a reported condition?</li>
+      <li><strong>Reposting and repeats.</strong> Can a poster post the same line again in later rounds? Should readers who already have an item be skipped?</li>
+      <li><strong>Compute.</strong> Is there lab GPU access or a budget for API calls? 8B+ models and many repeats won't be practical on the laptop.</li>
+      <li><strong>Validating the evidence bank.</strong> Several LLM raters + my spot checks + inter-rater agreement, as planned. Is that enough before the main runs?</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What to explore next</h2>
+
+    <div class="idea-group">
+      <h3>Controlled trust probe (Stage 1) <span class="prio">Highest priority</span></h3>
+      <ul>
+        <li>Skip the social simulation: give one agent a fixed state, show it the same evidence item, and vary only what it's told about the poster (same-topic stance near/far, other-topic stance near/far).</li>
+        <li>Hundreds of cheap calls give a clean trust curve: uptake vs same-topic distance (RQ1) and vs other-topic distance (RQ2), per model.</li>
+        <li>This answers the core question directly. The fitted curve can then drive mathematical agents (Stage 2) without LLM calls.</li>
+      </ul>
+    </div>
+
+    <div class="idea-group">
+      <h3>What readers know about the poster <span class="prio">Core to RQ1/RQ2</span></h3>
+      <ul>
+        <li>Handle only (current) vs handle + the poster's current scores vs handle + the poster's last few posts (a profile).</li>
+        <li>Anonymous posts as a control: does a handle change anything at all?</li>
+        <li>Agents' memory of earlier posters: does trust build up over rounds?</li>
+      </ul>
+    </div>
+
+    <div class="idea-group">
+      <h3>Different models</h3>
+      <ul>
+        <li>Local: qwen3:4b (current), gemma-3-4b, llama-3.2-3b. Hugging Face: Qwen3-14B, gemma-3-12b, Llama-3.1-8B.</li>
+        <li>Thinking mode on/off, and temperature (0, 0.7, 1.0).</li>
+        <li>Compare stickiness, direction accuracy, the for/against asymmetry and spillover across models (H4 expects big differences).</li>
+      </ul>
+    </div>
+
+    <div class="idea-group">
+      <h3>Recommenders: who sees which tweet</h3>
+      <ul>
+        <li>Random (current) vs similar-scores-first (echo chamber) vs dissimilar-first (forced exposure) vs "somewhat similar but not too similar" (bridging, the past student's best strategy).</li>
+        <li>Fixed follow networks vs all-to-all.</li>
+        <li>Measure what each does to spread (polarization) and cross-topic |r| (factions).</li>
+      </ul>
+    </div>
+
+    <div class="idea-group">
+      <h3>Who posts and what they post</h3>
+      <ul>
+        <li>Random line (current) vs the agent chooses from its knowledge bank (LLM call) vs "post what supports my view" (partisan) vs "post what I found most convincing".</li>
+        <li>Posting with a short comment vs the exact line only.</li>
+        <li>Who gets to post: random vs most extreme agents vs most active agents.</li>
+      </ul>
+    </div>
+
+    <div class="idea-group">
+      <h3>Elicitation and prompt conditions</h3>
+      <ul>
+        <li>Reason-first vs numbers-first vs thinking mode, as a reported factor.</li>
+        <li>Ask for the change ("how much does this move you?") vs the new level.</li>
+        <li>RQ4: an explicit instruction to "trust people less the more they disagree with you". Can it be induced, and does it then produce factions?</li>
+      </ul>
+    </div>
+
+    <div class="idea-group">
+      <h3>Scale, memory and world detail</h3>
+      <ul>
+        <li>10–12 agents, 15–30 rounds, 5+ seeds per setting, to get confidence intervals on |r| and spread.</li>
+        <li>Memory: full vs forget-after-N vs a short summary. Does a long memory make agents more stubborn?</li>
+        <li>RQ5: world Level 1 vs Level 3 text.</li>
+        <li>A mathematical baseline (Weatherall–O'Connor, Stage 0) on the same schedule, for comparison.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    Source: run folders in <code>simulation/runs/</code> and the table <code>runs/index.csv</code>. Design decisions are in <code>DECISIONS.md</code>. Numbers computed from <code>views.csv</code> in each run.
+  </footer>
+</main>
