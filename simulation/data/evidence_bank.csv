@@ -1,5 +1,4 @@
 id,decision,implied_position,direction,kind,hedge,voice,text
-BC01,bluecress,65,1,anecdote,medium,crew,"A cook on Deck 4 who has served Bluecress in the mess for a month says complaints of stomach upset were about the same as in any month on the old algae, though she admits people don't always tell her."
 BC02,bluecress,35,-1,small_trial,medium,crew,During the tasting week a few more people on Deck 5 reported cramps than in a usual week. The Medics' Hall has not said whether the algae was the cause.
 BC03,bluecress,50,0,mixed_report,high,medic,"The Medics' Hall's interim note on the feeding trial says illness was 'slightly higher, or about the same, depending on how you count late reports'. The full analysis will not be ready before replanting."
 BC04,bluecress,70,1,small_trial,low,farmer,"Farm workers who have handled Bluecress cultures for two seasons report no rashes or breathing trouble, and the strain has held off the blight in every tank it has been tried in so far."
@@ -7,16 +6,11 @@ BC05,bluecress,30,-1,expert_view,low,medic,An older medic recalls that a differe
 BC06,bluecress,60,1,mixed_report,medium,crew,"In a mess-hall survey, most people who tried Bluecress said they felt fine. A few said they felt 'heavy' after meals, which may just be the unfamiliar taste."
 BC07,bluecress,40,-1,mechanism,high,technician,A chemist on the Garden Decks notes that Bluecress makes a compound the old algae does not. She does not know whether it is harmful at the amounts people would eat.
 BC08,bluecress,65,1,small_trial,high,farmer,"Gardeners think Bluecress came in ahead of the old algae on the test racks this season, but the racks were tended more carefully than a full deck would be, so they are not sure."
-BC09,bluecress,45,0,mixed_report,high,crew,"Several people who reported stomach trouble during the trial month lived on the decks that switched to Bluecress first. Those decks also switched to a new cleaning solution in their mess halls that month, so it is unclear which caused it."
-BC10,bluecress,55,0,expert_view,high,medic,"A medic says the illness reports from the trial are 'within the usual noise' for a month, but she would want another season of data before she was sure."
 BC11,bluecress,25,-1,anecdote,low,crew,A Deck 3 worker who ate Bluecress every day for six weeks had to stop after repeated vomiting. His symptoms cleared within a week of going back to the old algae.
 BC12,bluecress,55,0,mechanism,high,medic,"The old algae has needed heavy treatment since the blight began. Some medics suspect the treatment itself is behind a few mild stomach complaints, which Bluecress would avoid, but nobody has checked."
 BC13,bluecress,45,0,mixed_report,medium,crew,"Taste testers were split: some found Bluecress easy to eat, others said they would only eat it if nothing else was available, which could mean more food thrown away."
 BC14,bluecress,50,0,expert_view,high,medic,"Two medics who reviewed the trial disagree: one thinks the small rise in illness is real, the other thinks it came from a single bad batch."
 BC15,bluecress,75,1,expert_view,low,medic,The Medics' Hall checked everyone who worked the six Bluecress test tanks over two seasons and found no illness they could link to the algae.
-BC16,bluecress,35,-1,mechanism,high,farmer,"Farm workers say Bluecress cultures are fussy: two of the test tanks collapsed for reasons nobody could find, and the strain has never been grown at the scale of a full deck."
-VE01,veil,65,1,small_trial,medium,engineer,"Most of the probe drones sent to the Veil's edge came back with surface scoring that engineers called 'cosmetic', though the drones are far smaller than the ship and travelled more slowly."
-VE02,veil,35,-1,anecdote,medium,engineer,"One returned drone had pitting deep enough that a hull engineer says she 'would not want to see it on the outer ring', though she adds that this drone flew closer to the dense core than the planned route."
 VE03,veil,50,0,mixed_report,high,navigator,Navigators say dust density in the Veil shifts from week to week and their maps are a few months old. They cannot say whether the planned path is now thinner or thicker than when it was mapped.
 VE04,veil,70,1,expert_view,low,engineer,Hull engineers point out that the forward shield was built for interstellar dust and has carried it for 212 years with only routine patching.
 VE05,veil,30,-1,expert_view,medium,engineer,"A retired engineer says the forward shield has never met dust as dense as the Veil's, and nobody can be sure how it would hold."
@@ -29,8 +23,6 @@ VE11,veil,75,1,small_trial,low,engineer,"Engineers who repaired the returned dro
 VE12,veil,50,0,expert_view,high,navigator,"Two senior navigators disagree: one calls the crossing 'a careful risk', the other 'a gamble we cannot undo'. Neither has new data."
 VE13,veil,35,-1,small_trial,low,engineer,Engineers who fired sample dust at a spare hull plate in the test chamber say the wear was deeper than their models predicted.
 VE14,veil,65,1,mechanism,medium,engineer,"Engineers propose slowing the ship slightly during the crossing, which they believe would cut wear, though it would also cut some of the time saved."
-VE15,veil,45,0,mechanism,high,navigator,The crossing would put the ship out of range of the rear relay beacons for a few weeks. It is not clear whether that matters for safety.
-VE16,veil,55,0,mechanism,high,navigator,"Navigators say the route can be adjusted day by day once inside the Veil, giving some room to avoid dense patches, but only if the sensors spot them in time."
 BQ01,quota,70,1,value_appeal,low,crew,"A mother on the second ring says she has watched the crew shrink in her own lifetime and wants her children to grow up with cousins, neighbours and friends, as she did."
 BQ02,quota,30,-1,argument,medium,teacher,"Teachers say the schoolrooms are already full and there are few trained teachers, so a wave of second children would mean crowded classes for years."
 BQ03,quota,50,0,argument,medium,crew,"Some propose a middle path: keep the quota for now, but let couples have a second child if they take on extra work shifts."

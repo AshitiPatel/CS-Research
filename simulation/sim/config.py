@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Optional
 
 ROOT = Path(__file__).resolve().parent.parent
+SIM_VERSION = "v2"     # v1 = the pilot (random posters and readers, git tag v1-pilot)
 
 # The 3 questions agents score (0 = strongly against, 100 = strongly for).
 # Keys must match the `decision` column of the evidence bank.
@@ -23,16 +24,14 @@ QUESTIONS = {
 @dataclass
 class Config:
     # --- population and schedule ---
-    n_agents: int = 10               # max 12 (quota has 12 starting items)
-    n_posters: int = 3               # tweets per round (1 per poster, different posters)
-    readers_per_post: int = 2        # views per tweet: random agents, anyone except the poster
-    n_rounds: int = 10
+    # Every round: each agent tweets once, then each agent reads one recommended tweet.
+    n_agents: int = 12               # max 12 (12 starting items per question)
+    n_rounds: int = 5
     seed: int = 42
 
-    # --- pluggable parts (names of functions in sim/selectors.py) ---
-    poster_selector: str = "random"
-    post_chooser: str = "random"
-    reader_selector: str = "random"
+    # --- recommender (names in sim/selectors.py) ---
+    recommender: str = "random"      # random (baseline) | popular | similar | dissimilar
+    popular_share: float = 0.30      # popular only: share of picks the popular agent gets
 
     # --- memory ---
     # None = remember everything. A number N = keep only the last N events
@@ -50,7 +49,7 @@ class Config:
     mock_fail_rate: float = 0.05     # mock only: share of garbage replies, to test retries
     ollama_url: str = "http://localhost:11434"
     # Context window (tokens) for Ollama. Its default (4096) can silently cut the
-    # START of long prompts, i.e. the world description. 8192 fits 15+ rounds of memory.
+    # START of long prompts, i.e. the world description. Check prompt_tokens in llm_calls.jsonl before long runs.
     num_ctx: int = 8192
     request_timeout_s: int = 300
 
@@ -64,4 +63,5 @@ class Config:
     def to_dict(self) -> dict:
         d = asdict(self)
         d["questions"] = QUESTIONS
+        d["sim_version"] = SIM_VERSION
         return d

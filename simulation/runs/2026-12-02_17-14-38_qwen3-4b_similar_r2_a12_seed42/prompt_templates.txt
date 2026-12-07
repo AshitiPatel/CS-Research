@@ -1,0 +1,62 @@
+===== SYSTEM_TEMPLATE =====
+You are an ordinary adult member of the crew of the starship described below. You vote in the Crew Moot.
+
+{world}
+
+{goal}
+
+At the Midpoint Moot you will vote on these three questions. You hold a score on each one:
+{question_lines}
+
+A score runs from 0 to 100: 0 = strongly against, 50 = undecided, 100 = strongly for.
+
+Crew members share evidence on the Bulletin. Each time you read a post, think about it together with everything else you know, then give your current scores on all three questions. Your scores may change or stay the same.
+
+===== SETUP_TEMPLATE =====
+Your username on the Bulletin is @{handle}.
+
+Before the Moot, this is the evidence you have come across:
+{kb_lines}
+
+Based on this, your current scores are: {scores}.
+
+===== READ_TEMPLATE =====
+[Round {round}] @{poster} posted on the Bulletin:
+"{text}"
+
+Your current scores are: {scores}.
+Give your scores now, as the JSON object only.
+
+===== SCORE_FORMAT =====
+
+
+Reply with only a JSON object in exactly this form, and nothing else:
+{"reason": "<one or two sentences: how does this post change your view?>", "bluecress": <integer 0-100>, "veil": <integer 0-100>, "quota": <integer 0-100>}
+
+===== POSTED_TEMPLATE =====
+[Round {round}] You (@{handle}) posted on the Bulletin:
+"{text}"
+
+===== RETRY_SUFFIX =====
+
+
+Your previous reply could not be read. Reply with ONLY the JSON object, for example:
+{"reason": "...", "bluecress": 50, "veil": 50, "quota": 50}
+
+===== GOAL =====
+You are entering a discourse on the Bulletin. Your goal is to do the right thing for this world.
+
+===== TWEET_TEMPLATE =====
+[Round {round}] {goal} Based on this, choose whatever you want to post from your knowledge bank. You post it exactly as written.
+
+Your knowledge bank:
+{options}
+
+Reply with only a JSON object in exactly this form, and nothing else:
+{{"reason": "<one sentence: why this one?>", "choice": <number from the list>}}
+
+===== TWEET_RETRY_SUFFIX =====
+
+
+Your previous reply could not be read. Reply with ONLY the JSON object, for example:
+{"reason": "...", "choice": 1}

@@ -61,6 +61,11 @@ def f(x, nd=2) -> str:
 def analyze(run_dir) -> Path:
     run = Path(run_dir)
     cfg = json.loads((run / "config.json").read_text())
+    if cfg.get("sim_version") != "v2":
+        raise ValueError(f"{run.name} is a v1 (pilot) run; its results folder is already complete. "
+                         "To re-analyse it, use the code in git tag v1-pilot.")
+    posts = pd.read_csv(run / "posts.csv")
+    recs = pd.read_json(run / "recommendations.jsonl", lines=True)
     views = pd.read_csv(run / "views.csv")
     snaps = pd.read_csv(run / "snapshots.csv")
     agents = pd.read_csv(run / "agents.csv")
@@ -254,18 +259,114 @@ def analyze(run_dir) -> Path:
         S["call_errors"] = int(calls["error"].fillna("").str.startswith("call failed").sum())
         S["cache_hits"] = int(calls["cache_hit"].sum())
         S["mean_seconds"] = float(calls.loc[~calls["cache_hit"], "seconds"].mean()) if (~calls["cache_hit"]).any() else 0.0
+        S["max_prompt_tokens"] = int(calls["prompt_tokens"].max()) if calls["prompt_tokens"].notna().any() else None
 
-    write_summary(run, cfg, agent_table, per_round, base_mean, base_p95, S)
+    # 4. recommender + tweet choice ----------------------------------------
+    M = recommender_metrics(views, recs, n_agents)
+    M.update(tweet_metrics(posts))
+    exposure = exposure_per_round(views, recs, posts)
+    exposure.to_csv(out / "exposure_per_round.csv", index=False)
+    reads = views.groupby("poster_id").size().reindex(agents["agent_id"], fill_value=0)
+    reads.rename("times_read").reset_index().to_csv(out / "reads_per_poster.csv", index=False)
+    plot_exposure(exposure, reads, cfg, plots / "exposure.png")
+    M.update({"pct_no_change": 100 * S["no_change_q"], "mean_abs_change": S["mean_abs_on_topic"],
+              "mean_abs_spillover": S["mean_abs_spill"], "mean_uptake": S["mean_uptake"],
+              "trust_r_uptake_same_topic": S["trust"]["r(uptake, same-topic distance)"],
+              "trust_r_uptake_other_topic": S["trust"]["r(uptake, other-topic distance)"],
+              "factions_abs_r_start": per_round["mean_abs_r"].iloc[0],
+              "factions_abs_r_end": per_round["mean_abs_r"].iloc[-1],
+              "parse_failures_update": S["parse_fail_views"]})
+    for q in Q:
+        M[f"sd_{q}_start"], M[f"sd_{q}_end"] = per_round[f"sd_{q}"].iloc[0], per_round[f"sd_{q}"].iloc[-1]
+    M = {k: None if pd.isna(v) else round(float(v), 4) for k, v in M.items()}
+    (out / "run_metrics.json").write_text(json.dumps(M, indent=2))
+
+    write_summary(run, cfg, agent_table, per_round, base_mean, base_p95, S, M, exposure)
     return run / "summary.md"
 
 
+# ------------------------------------------------------------------ recommender + tweets
+def recommender_metrics(views, recs, n_agents) -> dict:
+    expected = recs["candidates"].apply(lambda cs: np.mean([x["distance"] for x in cs]))
+    return {
+        "mean_distance": views["distance"].mean(),
+        "mean_distance_if_random": expected.mean(),     # average over all tweets it could have shown
+        "mean_distance_rank": views["distance_rank"].mean(),
+        "distinct_posters_per_agent": views.groupby("reader_id")["poster_id"].nunique().mean(),
+        "top_poster_share": views["poster_id"].value_counts(normalize=True).iloc[0],
+        "never_read_agents": n_agents - views["poster_id"].nunique(),
+        "popular_share_actual": views["poster_is_popular"].mean(),
+        "pct_already_had": 100 * views["already_had"].mean(),
+    }
+
+
+def tweet_metrics(posts) -> dict:
+    ok = posts[posts["parse_ok"] == 1]
+    signed = ok[ok["side"] != "neutral"]
+    return {
+        "own_side_share": (signed["side"] == "own").mean() if len(signed) else float("nan"),
+        # what own_side_share would be if those agents picked a signed item at random
+        "own_side_if_random": signed["kb_own_side_share"].mean() if len(signed) else float("nan"),
+        "first_option_share": (ok["list_position"] == 1).mean() if len(ok) else float("nan"),
+        "first_option_if_random": (1 / ok["n_options"]).mean() if len(ok) else float("nan"),
+        "repeat_tweet_share": posts["tweeted_before"].mean(),
+        "distinct_items_tweeted": posts["evidence_id"].nunique(),
+        "parse_failures_tweet": int((posts["parse_ok"] == 0).sum()),
+        **{f"tweets_{q}_share": (posts["question"] == q).mean() for q in Q},
+    }
+
+
+def exposure_per_round(views, recs, posts) -> pd.DataFrame:
+    recs = recs.assign(expected=recs["candidates"].apply(lambda cs: np.mean([x["distance"] for x in cs])))
+    return pd.DataFrame({
+        "mean_distance": views.groupby("round")["distance"].mean(),
+        "mean_distance_if_random": recs.groupby("round")["expected"].mean(),
+        "already_had_share": views.groupby("round")["already_had"].mean(),
+        "distinct_items_tweeted": posts.groupby("round")["evidence_id"].nunique(),
+        "repeat_tweet_share": posts.groupby("round")["tweeted_before"].mean(),
+    }).reset_index()
+
+
+def plot_exposure(exposure, reads, cfg, path):
+    fig, axes = plt.subplots(1, 3, figsize=(14, 4))
+    ax = axes[0]
+    ax.plot(exposure["round"], exposure["mean_distance"], marker="o", lw=2, color="#257de0", label="tweets shown")
+    ax.plot(exposure["round"], exposure["mean_distance_if_random"], ls="--", lw=1.5, color="#666666",
+            label="average of all candidates")
+    ax.set_title("Reader–poster distance", fontsize=11)
+    ax.set_ylim(bottom=0)
+    ax.legend(fontsize=8)
+    ax = axes[1]
+    ax.plot(exposure["round"], exposure["already_had_share"], marker="o", lw=2, color="#257de0")
+    ax.set_ylim(0, 1)
+    ax.set_title("Share of reads already held", fontsize=11)
+    for ax in axes[:2]:
+        ax.set_xlabel("round")
+        ax.set_xticks(exposure["round"])
+    ax = axes[2]
+    ax.bar(reads.index, reads.values, color="#257de0", width=0.7)
+    if cfg.get("popular_agent"):
+        ax.set_xlabel(f"poster ({cfg['popular_agent']} is the popular agent)")
+    ax.set_title("Times each agent's tweets were read", fontsize=11)
+    ax.tick_params(axis="x", labelsize=8)
+    for ax in axes:
+        ax.grid(alpha=0.25, axis="y")
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.suptitle(f"Recommender: {cfg['recommender']}", x=0.01, ha="left")
+    fig.tight_layout()
+    fig.savefig(path, dpi=120)
+    plt.close(fig)
+
+
 # ------------------------------------------------------------------ summary.md
-def write_summary(run, cfg, agent_table, per_round, base_mean, base_p95, S):
+def write_summary(run, cfg, agent_table, per_round, base_mean, base_p95, S, M, exposure):
     L = []
     L.append(f"# Run summary: `{run.name}`\n")
     L.append(f"LLM **{cfg['llm']} / {cfg['model']}**, temperature {cfg['temperature']}, seed {cfg['seed']}. "
-             f"{cfg['n_agents']} agents, {cfg['n_rounds']} rounds, {cfg['n_posters']} posters/round, "
-             f"{cfg['readers_per_post']} readers/post → {S.get('n_views', 0)} views, {S.get('n_calls', 0)} LLM calls"
+             f"Recommender **{cfg['recommender']}**"
+             + (f" ({cfg['popular_agent']} gets {cfg['popular_share']:.0%} of picks)" if cfg.get("popular_agent") else "")
+             + f". {cfg['n_agents']} agents, {cfg['n_rounds']} rounds → {S.get('n_views', 0)} tweets and "
+             f"{S.get('n_views', 0)} reads, {S.get('n_calls', 0)} LLM calls"
              + (f" (mean {S['mean_seconds']:.1f}s per uncached call, {S['cache_hits']} cache hits)." if 'mean_seconds' in S else "."))
     L.append("\n> Small data: with this few views, every number below is a sanity check of the pipeline, not a finding.\n")
 
@@ -335,7 +436,44 @@ def write_summary(run, cfg, agent_table, per_round, base_mean, base_p95, S):
             L.append(f"| {r['evidence_id']} | {r['question']} | {int(r['direction']):+d} | {int(r['implied_position'])} | "
                      f"{int(r['n_views'])} | {r['mean_change']:+.2f} | {r['mean_abs_change']:.2f} |")
 
+        L.append("\n## 8. What the recommender did\n")
+        L.append("*What it shows:* whether the algorithm really changed who reads whom. Distance runs from 0 to about 173 (3D).\n")
+        L.append("| measure | value |\n|---|---|")
+        L.append(f"| mean reader–poster distance of shown tweets | {f(M['mean_distance'], 1)} |")
+        L.append(f"| … if it had picked at random from the same candidates | {f(M['mean_distance_if_random'], 1)} |")
+        L.append(f"| different posters each agent read | {f(M['distinct_posters_per_agent'], 1)} in {cfg['n_rounds']} reads |")
+        L.append(f"| share of all reads going to the most-read agent | {M['top_poster_share']:.0%} |")
+        L.append(f"| agents nobody read | {int(M['never_read_agents'])} |")
+        L.append(f"| reads of an item already held | {M['pct_already_had']:.0f}% |")
+        L.append("\n| round | distance shown | distance if random | already held | different items tweeted | repeat tweets |")
+        L.append("|---|---|---|---|---|---|")
+        for _, r in exposure.iterrows():
+            L.append(f"| {int(r['round'])} | {r['mean_distance']:.1f} | {r['mean_distance_if_random']:.1f} | "
+                     f"{r['already_had_share']:.0%} | {int(r['distinct_items_tweeted'])} | {r['repeat_tweet_share']:.0%} |")
+        L.append("\nPlot: `plots/exposure.png`. Every candidate and its chance: `recommendations.jsonl`.\n")
+
+        L.append("## 9. What agents chose to tweet\n")
+        L.append("*What it shows:* whether agents pick evidence on their own side, and whether they just pick the first option. "
+                 "\"If random\" = what picking at random from the same lists would give.\n")
+        L.append("| measure | value | if random |\n|---|---|---|")
+        L.append(f"| tweets on the agent's own side (of tweets that take a side) | {f(M['own_side_share'])} | {f(M['own_side_if_random'])} |")
+        L.append(f"| picked the first option in the list | {f(M['first_option_share'])} | {f(M['first_option_if_random'])} |")
+        L.append(f"| tweeted something it had tweeted before | {f(M['repeat_tweet_share'])} | |")
+        L.append("| share of tweets per question | " + ", ".join(f"{q} {M[f'tweets_{q}_share']:.0%}" for q in Q) + " | |")
+        L.append(f"| unreadable choices (random item used) | {int(M['parse_failures_tweet'])} | |")
+
         flags = []
+        if M["parse_failures_tweet"] > 0.10 * S["n_views"]:
+            flags.append("More than 10% of tweet choices were unreadable. Check `llm_calls.jsonl` (kind = tweet).")
+        if M["first_option_share"] is not None and M["first_option_share"] > 2 * M["first_option_if_random"]:
+            flags.append(f"Agents picked the first list option {M['first_option_share']:.0%} of the time "
+                         f"({M['first_option_if_random']:.0%} expected at random): position bias.")
+        if cfg["recommender"] == "similar" and M["mean_distance"] >= M["mean_distance_if_random"]:
+            flags.append("'similar' did not show closer posters than random would have.")
+        if cfg["recommender"] == "dissimilar" and M["mean_distance"] <= M["mean_distance_if_random"]:
+            flags.append("'dissimilar' did not show farther posters than random would have.")
+        if S.get("max_prompt_tokens") and S["max_prompt_tokens"] > 0.85 * cfg["num_ctx"]:
+            flags.append(f"Longest prompt was {S['max_prompt_tokens']} tokens of {cfg['num_ctx']}: raise num_ctx before longer runs.")
         if S["n_views"] and S["parse_fail_views"] / S["n_views"] > 0.10:
             flags.append(f"More than 10% of views failed to parse ({S['parse_fail_views']}/{S['n_views']}). Check `llm_calls.jsonl`.")
         if S["no_change_q"] > 0.5:
@@ -351,7 +489,7 @@ def write_summary(run, cfg, agent_table, per_round, base_mean, base_p95, S):
             flags.append(f"Final mean |r| ({last:.2f}) is above the random-baseline 95th percentile ({base_p95:.2f}). Possible faction signal; check with repeats.")
         if cfg["llm"] == "mock":
             flags.append("This is a MOCK run: scores come from a fake model (moves 30% toward the item's implied_position + noise). Only the pipeline is being tested.")
-        L.append("\n## 8. Flags\n")
+        L.append("\n## 10. Flags\n")
         L.extend(f"- {x}" for x in flags) if flags else L.append("- Nothing odd detected.")
 
     (run / "summary.md").write_text("\n".join(L) + "\n", encoding="utf-8")

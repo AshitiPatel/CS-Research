@@ -29,6 +29,7 @@ class Agent:
     initial_scores: Dict[str, int]
     kb: List[str] = field(default_factory=list)       # evidence ids, in order acquired
     memory: List[MemoryEvent] = field(default_factory=list)
+    tweeted: List[str] = field(default_factory=list)  # evidence ids it has tweeted, in order
     posts_read: int = 0
 
     def add_to_kb(self, eid: str) -> bool:

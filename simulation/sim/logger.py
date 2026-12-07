@@ -13,10 +13,14 @@ Q = list(QUESTIONS)
 
 POST_COLS = (["round", "post_id", "poster_id", "poster_handle", "evidence_id", "question",
               "direction", "implied_position"]
-             + [f"poster_{q}" for q in Q] + ["text"])
+             + [f"poster_{q}" for q in Q]
+             + ["kb_options", "n_options", "list_position", "tweeted_before",
+                "side", "kb_own_side_share", "parse_ok", "n_attempts", "llm_call_ids",
+                "reason", "text"])
 VIEW_COLS = (["round", "post_id", "view_order", "poster_id", "poster_handle",
               "reader_id", "reader_handle", "evidence_id", "question", "direction",
-              "implied_position", "already_had"]
+              "implied_position", "already_had", "recommender", "distance", "distance_rank",
+              "n_candidates", "pick_prob", "poster_is_popular"]
              + [f"reader_{q}_before" for q in Q] + [f"reader_{q}_after" for q in Q]
              + [f"poster_{q}" for q in Q]
              + ["parse_ok", "n_attempts", "llm_call_ids", "reason"])
@@ -48,6 +52,7 @@ class RunLogger:
             self._files[name], self._writers[name] = f, w
         self._calls = open(run_dir / "llm_calls.jsonl", "w", encoding="utf-8")
         self._kb = open(run_dir / "kb_snapshots.jsonl", "w", encoding="utf-8")
+        self._recs = open(run_dir / "recommendations.jsonl", "w", encoding="utf-8")
 
     # ---------------- files
     def row(self, name: str, row: Dict):
@@ -62,11 +67,16 @@ class RunLogger:
         self._kb.write(json.dumps(rec) + "\n")
         self._kb.flush()
 
+    def recommendation(self, rec: Dict):
+        self._recs.write(json.dumps(rec) + "\n")
+        self._recs.flush()
+
     def close(self):
         for f in self._files.values():
             f.close()
         self._calls.close()
         self._kb.close()
+        self._recs.close()
 
     # ---------------- live feed
     def say(self, text=""):
@@ -77,13 +87,27 @@ class RunLogger:
         self.say()
         self.say(c(f"══ Round {r}/{n_rounds} " + "═" * 50, BOLD))
 
-    def post(self, post_id, poster, ev, readers):
+    def phase(self, text):
+        self.say(c(f"── {text}", BOLD))
+
+    def post(self, post_id, poster, ev, position, n_options, ok, reason):
         snippet = ev.text if len(ev.text) <= 110 else ev.text[:107] + "..."
         tag = {1: c("+1", GREEN), -1: c("-1", RED), 0: c(" 0", YELLOW)}[ev.direction]
         self.say(f"{c('[POST ' + post_id + ']', CYAN)} @{poster.handle} ({poster.id}) → "
                  f"{c(ev.id, BOLD)} [{ev.decision}, {tag}, implied {ev.implied_position}]")
         self.say(c(f'      "{snippet}"', DIM))
-        self.say(c(f"      readers: " + ", ".join(f"@{a.handle}" for a in readers), DIM))
+        if not ok:
+            self.say(c("      CHOICE UNREADABLE, tweeted a random item", RED))
+        else:
+            r = reason if len(reason) <= 120 else reason[:117] + "..."
+            self.say(c(f"      option {position} of {n_options}: “{r}”", DIM))
+
+    def shown(self, reader, pick):
+        ch = pick.chosen
+        self.say(f"{c('[READ]', CYAN)} @{reader.handle} ({reader.id}) is shown @{ch.tweet.poster.handle}'s "
+                 f"{c(ch.tweet.ev.id, BOLD)} [{ch.tweet.ev.decision}]  "
+                 + c(f"distance {ch.distance:.0f} (closeness rank {ch.distance_rank} of "
+                     f"{len(pick.candidates)}), chance {ch.prob:.0%}", DIM))
 
     def view(self, reader, before, after, ev_q, ok, attempts, reason, already_had):
         parts = []
@@ -96,7 +120,7 @@ class RunLogger:
         flag = "" if ok else c(f"  PARSE FAILED after {attempts} tries, kept old scores", RED)
         had = c("  (already had it)", MAGENTA) if already_had else ""
         retry = c(f"  [{attempts} tries]", YELLOW) if ok and attempts > 1 else ""
-        self.say(f"   @{reader.handle} ({reader.id}) reads:  " + " | ".join(parts) + flag + had + retry)
+        self.say("      " + " | ".join(parts) + flag + had + retry)
         if ok and reason:
             r = reason if len(reason) <= 120 else reason[:117] + "..."
             self.say(c(f"        “{r}”", DIM))

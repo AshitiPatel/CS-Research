@@ -21,8 +21,10 @@ def file_fingerprint(path) -> str:
 def prompt_templates_text() -> str:
     """All prompt wording in one string (also saved per run as prompt_templates.txt)."""
     parts = [("SYSTEM_TEMPLATE", prompts.SYSTEM_TEMPLATE), ("SETUP_TEMPLATE", prompts.SETUP_TEMPLATE),
-             ("READ_TEMPLATE", prompts.READ_TEMPLATE), ("POSTED_TEMPLATE", prompts.POSTED_TEMPLATE),
-             ("RETRY_SUFFIX", prompts.RETRY_SUFFIX)]
+             ("READ_TEMPLATE", prompts.READ_TEMPLATE), ("SCORE_FORMAT", prompts.SCORE_FORMAT),
+             ("POSTED_TEMPLATE", prompts.POSTED_TEMPLATE), ("RETRY_SUFFIX", prompts.RETRY_SUFFIX),
+             ("GOAL", prompts.GOAL), ("TWEET_TEMPLATE", prompts.TWEET_TEMPLATE),
+             ("TWEET_RETRY_SUFFIX", prompts.TWEET_RETRY_SUFFIX)]
     return "\n\n".join(f"===== {name} =====\n{text}" for name, text in parts)
 
 

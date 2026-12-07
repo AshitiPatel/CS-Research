@@ -33,9 +33,12 @@ def run_row(run: Path) -> dict:
                          if cfg.get("duration_s") is not None else None),
         "llm": cfg.get("llm"), "model": cfg.get("model"),
         "temperature": cfg.get("temperature"), "seed": cfg.get("seed"),
+        "sim_version": cfg.get("sim_version", "v1"), "recommender": cfg.get("recommender", ""),
+        "popular_share": cfg.get("popular_share") if cfg.get("recommender") == "popular" else None,
         "rounds": cfg.get("n_rounds"), "agents": cfg.get("n_agents"),
         "tweets_per_round": cfg.get("n_posters"), "views_per_tweet": cfg.get("readers_per_post"),
-        "reader_rule": ("old: max 1 read/round, posters don't read" if "max_posts_per_reader" in cfg
+        "reader_rule": ("each agent once, 1 recommended tweet" if cfg.get("sim_version") == "v2" else
+                        "old: max 1 read/round, posters don't read" if "max_posts_per_reader" in cfg
                         else "random, anyone except poster"),
         "forget_after": cfg.get("forget_after"),
         # system_prompt.txt exists for every run, so this also tells old runs apart
@@ -73,6 +76,10 @@ def run_row(run: Path) -> dict:
         for _, r in t.iterrows():
             if r["measure"] in names:
                 row[names[r["measure"]]] = None if pd.isna(r["value"]) else round(r["value"], 3)
+    m = run / "results" / "run_metrics.json"      # v2 runs only
+    if m.exists():
+        for k, val in json.loads(m.read_text()).items():
+            row.setdefault(k, val)
     return row
 
 

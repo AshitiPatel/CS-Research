@@ -1,0 +1,48 @@
+{"round": 1, "when": "start", "agent_id": "A01", "kb": ["VE13", "BC06", "BQ14"]}
+{"round": 1, "when": "start", "agent_id": "A02", "kb": ["VE08", "BQ01", "BC15"]}
+{"round": 1, "when": "start", "agent_id": "A03", "kb": ["VE10", "BQ06", "BC08"]}
+{"round": 1, "when": "start", "agent_id": "A04", "kb": ["BC11", "BQ12", "VE06"]}
+{"round": 1, "when": "start", "agent_id": "A05", "kb": ["BQ04", "VE09", "BC04"]}
+{"round": 1, "when": "start", "agent_id": "A06", "kb": ["BC13", "VE11", "BQ07"]}
+{"round": 1, "when": "start", "agent_id": "A07", "kb": ["BC05", "VE04", "BQ03"]}
+{"round": 1, "when": "start", "agent_id": "A08", "kb": ["VE03", "BQ02", "BC02"]}
+{"round": 1, "when": "start", "agent_id": "A09", "kb": ["BC14", "BQ13", "VE05"]}
+{"round": 1, "when": "start", "agent_id": "A10", "kb": ["VE12", "BQ10", "BC12"]}
+{"round": 1, "when": "start", "agent_id": "A11", "kb": ["BC07", "BQ05", "VE14"]}
+{"round": 1, "when": "start", "agent_id": "A12", "kb": ["BC03", "VE07", "BQ09"]}
+{"round": 1, "when": "end", "agent_id": "A01", "kb": ["VE13", "BC06", "BQ14", "BC02"]}
+{"round": 1, "when": "end", "agent_id": "A02", "kb": ["VE08", "BQ01", "BC15", "BC07"]}
+{"round": 1, "when": "end", "agent_id": "A03", "kb": ["VE10", "BQ06", "BC08", "BC15"]}
+{"round": 1, "when": "end", "agent_id": "A04", "kb": ["BC11", "BQ12", "VE06", "BC07"]}
+{"round": 1, "when": "end", "agent_id": "A05", "kb": ["BQ04", "VE09", "BC04", "BC03"]}
+{"round": 1, "when": "end", "agent_id": "A06", "kb": ["BC13", "VE11", "BQ07", "VE04"]}
+{"round": 1, "when": "end", "agent_id": "A07", "kb": ["BC05", "VE04", "BQ03", "BC11"]}
+{"round": 1, "when": "end", "agent_id": "A08", "kb": ["VE03", "BQ02", "BC02", "BC03"]}
+{"round": 1, "when": "end", "agent_id": "A09", "kb": ["BC14", "BQ13", "VE05", "BC03"]}
+{"round": 1, "when": "end", "agent_id": "A10", "kb": ["VE12", "BQ10", "BC12", "BC02"]}
+{"round": 1, "when": "end", "agent_id": "A11", "kb": ["BC07", "BQ05", "VE14", "BC02"]}
+{"round": 1, "when": "end", "agent_id": "A12", "kb": ["BC03", "VE07", "BQ09", "VE13"]}
+{"round": 2, "when": "start", "agent_id": "A01", "kb": ["VE13", "BC06", "BQ14", "BC02"]}
+{"round": 2, "when": "start", "agent_id": "A02", "kb": ["VE08", "BQ01", "BC15", "BC07"]}
+{"round": 2, "when": "start", "agent_id": "A03", "kb": ["VE10", "BQ06", "BC08", "BC15"]}
+{"round": 2, "when": "start", "agent_id": "A04", "kb": ["BC11", "BQ12", "VE06", "BC07"]}
+{"round": 2, "when": "start", "agent_id": "A05", "kb": ["BQ04", "VE09", "BC04", "BC03"]}
+{"round": 2, "when": "start", "agent_id": "A06", "kb": ["BC13", "VE11", "BQ07", "VE04"]}
+{"round": 2, "when": "start", "agent_id": "A07", "kb": ["BC05", "VE04", "BQ03", "BC11"]}
+{"round": 2, "when": "start", "agent_id": "A08", "kb": ["VE03", "BQ02", "BC02", "BC03"]}
+{"round": 2, "when": "start", "agent_id": "A09", "kb": ["BC14", "BQ13", "VE05", "BC03"]}
+{"round": 2, "when": "start", "agent_id": "A10", "kb": ["VE12", "BQ10", "BC12", "BC02"]}
+{"round": 2, "when": "start", "agent_id": "A11", "kb": ["BC07", "BQ05", "VE14", "BC02"]}
+{"round": 2, "when": "start", "agent_id": "A12", "kb": ["BC03", "VE07", "BQ09", "VE13"]}
+{"round": 2, "when": "end", "agent_id": "A01", "kb": ["VE13", "BC06", "BQ14", "BC02", "VE05"]}
+{"round": 2, "when": "end", "agent_id": "A02", "kb": ["VE08", "BQ01", "BC15", "BC07", "BC03"]}
+{"round": 2, "when": "end", "agent_id": "A03", "kb": ["VE10", "BQ06", "BC08", "BC15", "BQ01"]}
+{"round": 2, "when": "end", "agent_id": "A04", "kb": ["BC11", "BQ12", "VE06", "BC07", "BQ05"]}
+{"round": 2, "when": "end", "agent_id": "A05", "kb": ["BQ04", "VE09", "BC04", "BC03", "VE04"]}
+{"round": 2, "when": "end", "agent_id": "A06", "kb": ["BC13", "VE11", "BQ07", "VE04", "BC07"]}
+{"round": 2, "when": "end", "agent_id": "A07", "kb": ["BC05", "VE04", "BQ03", "BC11", "BC03"]}
+{"round": 2, "when": "end", "agent_id": "A08", "kb": ["VE03", "BQ02", "BC02", "BC03", "VE05"]}
+{"round": 2, "when": "end", "agent_id": "A09", "kb": ["BC14", "BQ13", "VE05", "BC03", "BQ05"]}
+{"round": 2, "when": "end", "agent_id": "A10", "kb": ["VE12", "BQ10", "BC12", "BC02", "BQ05"]}
+{"round": 2, "when": "end", "agent_id": "A11", "kb": ["BC07", "BQ05", "VE14", "BC02", "BC03"]}
+{"round": 2, "when": "end", "agent_id": "A12", "kb": ["BC03", "VE07", "BQ09", "VE13", "BQ05"]}

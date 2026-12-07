@@ -26,16 +26,38 @@ DEFAULT_MODELS = {"mock": "mock", "ollama": "qwen3:4b", "hf": "Qwen/Qwen3-14B"}
 
 
 # ---------------------------------------------------------------- parsing
-def parse_reply(raw: str) -> Tuple[Optional[Dict[str, int]], str, str]:
-    """Return (scores or None, reason, error message)."""
+def _json_object(raw: str) -> Tuple[Optional[dict], str]:
+    """Find the JSON object in a reply. Return (object or None, error message)."""
     text = re.sub(r"<think>.*?</think>", "", raw or "", flags=re.S).strip()
     m = re.search(r"\{.*\}", text, flags=re.S)
     if not m:
-        return None, "", "no JSON object found"
+        return None, "no JSON object found"
     try:
-        obj = json.loads(m.group(0))
+        return json.loads(m.group(0)), ""
     except json.JSONDecodeError as e:
-        return None, "", f"bad JSON: {e}"
+        return None, f"bad JSON: {e}"
+
+
+def parse_choice(raw: str, n_options: int) -> Tuple[Optional[int], str, str]:
+    """Tweet choice. Return (number 1..n_options or None, reason, error message)."""
+    obj, err = _json_object(raw)
+    if obj is None:
+        return None, "", err
+    v = obj.get("choice")
+    if isinstance(v, str) and re.fullmatch(r"\s*\d+\s*", v):
+        v = int(v)
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or v != int(v):
+        return None, "", f"'choice' is not a whole number: {v!r}"
+    if not 1 <= v <= n_options:
+        return None, "", f"'choice' not in the list: {v}"
+    return int(v), str(obj.get("reason", "")).strip(), ""
+
+
+def parse_reply(raw: str) -> Tuple[Optional[Dict[str, int]], str, str]:
+    """Score update. Return (scores or None, reason, error message)."""
+    obj, err = _json_object(raw)
+    if obj is None:
+        return None, "", err
     scores = {}
     for q in QUESTIONS:
         if q not in obj:
@@ -57,8 +79,8 @@ def parse_reply(raw: str) -> Tuple[Optional[Dict[str, int]], str, str]:
 
 # ---------------------------------------------------------------- backends
 class MockLLM:
-    """Pretends to be a model. Moves the evidence's question a bit toward the
-    item's implied_position, plus small random noise on every question."""
+    """Pretends to be a model. Tweets a random option; on a read, moves the evidence's
+    question a bit toward the item's implied_position, plus small noise on every question."""
 
     def __init__(self, cfg: Config):
         self.cfg = cfg
@@ -67,6 +89,9 @@ class MockLLM:
     def chat(self, messages: List[Dict[str, str]], seed: int, hint: dict) -> str:
         if self.rng.random() < self.cfg.mock_fail_rate:
             return "Hmm, I think the algae seems fine."  # unparseable on purpose
+        if "n_options" in hint:
+            return json.dumps({"reason": "mock: random pick",
+                               "choice": self.rng.randint(1, hint["n_options"])})
         scores, ev = hint["scores"], hint["evidence"]
         out = {"reason": f"mock: nudged toward {ev.implied_position} on {ev.decision}"}
         for q in QUESTIONS:
@@ -171,5 +196,9 @@ class LLMClient:
         raw = self.backend.chat(messages, seed, hint)
         self.last_prompt_tokens = getattr(self.backend, "last_prompt_tokens", None)
         if path is not None:
-            path.write_text(json.dumps({"raw": raw, "prompt_tokens": self.last_prompt_tokens}))
+            # write to a temporary file, then rename: another run reading the cache at the
+            # same moment never sees a half-written file
+            tmp = path.with_suffix(f".{os.getpid()}.tmp")
+            tmp.write_text(json.dumps({"raw": raw, "prompt_tokens": self.last_prompt_tokens}))
+            os.replace(tmp, path)
         return raw, False, time.time() - t0
